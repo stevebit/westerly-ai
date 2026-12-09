@@ -1,0 +1,168 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="4" fill="#072833"></rect>
+          <circle cx="21" cy="13" r="4.5" fill="#e2ac4f"></circle>
+          <path d="M4 19.5h24" stroke="#e2ac4f" stroke-width="1.6"></path>
+          <path
+            d="M3 24c4.2-3.2 8-3.2 12.2 0s8.2 3.2 13.8 0"
+            fill="none"
+            stroke="#d5e6e2"
+            stroke-width="1.4"
+            stroke-linecap="round"></path>
+        </svg>
+        <span>Westerly <span class="brand-ai">AI</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Perth, Western Australia</p>
+          <h1 id="hero-heading">Practical AI for <span class="sun">serious</span> work.</h1>
+          <p class="lede">
+            Westerly AI is a Perth practice that helps you choose the right AI work, put it into production, and trust the result.
+          </p>
+          <a class="button" href="#contact">Start a conversation</a>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 640 400" role="img" aria-labelledby="coast-title" focusable="false">
+            <title id="coast-title">Abstract west coast horizon with a low sun, wind lines, and ocean swells.</title>
+            <defs>
+              <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#e2ac4f" stop-opacity="0.45"></stop>
+                <stop offset="55%" stop-color="#e2ac4f" stop-opacity="0.08"></stop>
+                <stop offset="100%" stop-color="#e2ac4f" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <g fill="none" stroke="#d5e6e2" stroke-linecap="round">
+              <path d="M36 46h150" stroke-width="1.4" opacity="0.45"></path>
+              <path d="M36 74h96" stroke-width="1.4" opacity="0.3"></path>
+              <path d="M250 58h230" stroke-width="1.4" opacity="0.5"></path>
+              <path d="M310 90h250" stroke-width="1.4" opacity="0.4"></path>
+              <path d="M180 122h300" stroke-width="1.5" opacity="0.35"></path>
+            </g>
+            <circle cx="446" cy="196" r="118" fill="url(#sun-glow)"></circle>
+            <circle cx="446" cy="196" r="64" fill="#e2ac4f"></circle>
+            <path d="M0 248c78-34 132 36 214 4 78-30 120-46 198-6 78 40 148 10 228-28v182H0V248Z" fill="#14586a"></path>
+            <path d="M0 304c96-36 168 40 268 8 92-30 140 18 236-2 62-12 96 6 136 10v80H0V304Z" fill="#0a3340"></path>
+            <path d="M0 286c70 26 140-18 214 10s150 34 228 2 140-24 198 12" fill="none" stroke="#d5e6e2" stroke-width="1.6" opacity="0.4"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <p class="kicker">Services</p>
+        <h2 id="services-heading">What we do</h2>
+        <p class="intro">Consulting, deployment, and data science for organisations that have to live with the result.</p>
+        <ol class="services">
+          <li>
+            <article class="service">
+              <p class="service-index">01</p>
+              <div>
+                <h3>AI consulting</h3>
+                <p>We help you set strategy, put governance in place, and pick the use cases worth doing.</p>
+                <p>You get a short list you can act on, and a clear view of what to leave alone.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service">
+              <p class="service-index">02</p>
+              <div>
+                <h3>AI deployment</h3>
+                <p>We take models and agents from a pilot into production, safely.</p>
+                <p>Your team should be able to run the system after we step back.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="service">
+              <p class="service-index">03</p>
+              <div>
+                <h3>Data science</h3>
+                <p>We build forecasts, analytics, and decision models that executives can question and trust.</p>
+                <p>If a result cannot be explained in plain language, it is not ready.</p>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section reveal" id="approach" aria-labelledby="approach-heading">
+      <div class="wrap">
+        <p class="kicker">Approach</p>
+        <h2 id="approach-heading">What makes us different</h2>
+        <p class="intro">We would rather be useful than impressive.</p>
+        <ol class="points">
+          <li>
+            <h3>Senior, hands-on delivery</h3>
+            <p>The people who advise you also build the system.</p>
+          </li>
+          <li>
+            <h3>Honest about limits</h3>
+            <p>We will tell you what AI can do here, and what it cannot.</p>
+          </li>
+          <li>
+            <h3>Production-grade engineering</h3>
+            <p>A pilot is not the product. We build systems that hold up in daily use.</p>
+          </li>
+          <li>
+            <h3>Governance built in</h3>
+            <p>Responsible-AI governance is part of the build from the start, not a paper added at the end.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section reveal" id="work" aria-labelledby="work-heading">
+      <div class="wrap">
+        <h2 id="work-heading">Selected work</h2>
+        <div class="todo" role="note">
+          <p class="todo-label">TODO for Steven</p>
+          <p>
+            Add real engagements here when you can name the client and the work. Do not add case studies, results, quotes, or logos until they are true.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2 id="contact-heading">Tell us what you are weighing up.</h2>
+          <p class="lede">
+            If you are deciding whether AI belongs in a piece of work, write to us. We will give you a straight answer, and a careful first step if you want one.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a class="email" href="mailto:hello@example.com">hello@example.com</a>
+          <a class="button" href="mailto:hello@example.com">Write to us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Westerly AI, a business name of Disano Enterprises Pty Ltd, ABN 53 643 241 632</p>
+      <p>© 2026 Westerly AI</p>
+    </div>
+  </footer>
+</Base>
