@@ -4,7 +4,7 @@ Project repository for Westerly AI.
 
 ## Marketing site
 
-The public site is a static [Astro](https://astro.build) page in this repository. It has no backend, blog, or account system. The page describes two flagship offers, a 6-week production build and a second-opinion review, plus a 2-week production-readiness and evaluation audit.
+The public site is a static [Astro](https://astro.build) page in this repository. It has no backend, blog, or account system.
 
 ### Local development
 
