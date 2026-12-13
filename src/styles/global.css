@@ -432,12 +432,79 @@ a:hover {
   color: var(--paper);
 }
 
-.contact-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.contact-mail {
+  margin-top: 1.25rem;
+  color: var(--paper);
+}
+
+.contact-mail a {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.contact-mail a:hover {
+  color: var(--gold);
+}
+
+.brief {
+  position: relative;
+  display: grid;
   gap: 0.85rem;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.brief label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.brief input,
+.brief select,
+.brief textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: inherit;
+}
+
+.brief textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.brief .button {
+  justify-self: start;
+  margin-top: 0.15rem;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.brief .button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.form-status {
+  max-width: 36rem;
+}
+
+.form-status[data-state="error"] {
+  color: var(--gold);
+}
+
+.gotcha {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .email {
@@ -526,14 +593,13 @@ a:hover {
 @media (min-width: 960px) {
   .contact-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
     gap: 2rem 3rem;
-    align-items: end;
+    align-items: start;
   }
 
-  .contact-actions {
+  .brief {
     margin-top: 0;
-    padding-bottom: 0.2rem;
   }
 }
 
@@ -578,7 +644,10 @@ a:hover {
 
   .hero,
   .contact,
-  .service {
+  .service,
+  .brief input,
+  .brief select,
+  .brief textarea {
     background: Canvas;
     color: CanvasText;
     border-color: CanvasText;

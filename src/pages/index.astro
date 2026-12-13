@@ -139,13 +139,80 @@ import Base from "../layouts/Base.astro";
           <p class="lede">
             If you need a production build, a second opinion, or a readiness audit, write to us. We will give you a straight answer, and a careful first step if you want one.
           </p>
+          <p class="contact-mail">
+            Or write directly to <a href="mailto:general@westerlyai.com.au">general@westerlyai.com.au</a>
+          </p>
         </div>
-        <div class="contact-actions">
-          <a class="email" href="mailto:hello@westerlyai.com.au">hello@westerlyai.com.au</a>
-          <a class="button" href="mailto:hello@westerlyai.com.au">Write to us</a>
-        </div>
+        <form class="brief" id="scoping-brief" action="mailto:general@westerlyai.com.au" method="post" enctype="text/plain">
+          <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="Westerly AI scoping brief" />
+          <label>
+            Name
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label>
+            Work email
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+          <label>
+            Organisation
+            <input type="text" name="organisation" autocomplete="organization" />
+          </label>
+          <label>
+            Engagement type
+            <select name="engagement">
+              <option value="">Select an engagement</option>
+              <option>6-Week Production Build</option>
+              <option>Second-Opinion Review</option>
+              <option>2-Week Readiness Audit</option>
+              <option>Other / Not sure yet</option>
+            </select>
+          </label>
+          <label>
+            Brief summary
+            <textarea name="summary" rows="5" required placeholder="What are you trying to ship, review, or decide?"></textarea>
+          </label>
+          <button class="button" type="submit">Send the brief</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
       </div>
     </section>
+    <script is:inline>
+      const form = document.querySelector("#scoping-brief");
+      if (form instanceof HTMLFormElement) {
+        const button = form.querySelector("button");
+        const status = form.querySelector(".form-status");
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!(button instanceof HTMLButtonElement) || !(status instanceof HTMLElement)) return;
+          const data = new FormData(form);
+          if (String(data.get("_gotcha") || "").trim()) return;
+          const idleLabel = button.textContent;
+          button.disabled = true;
+          button.textContent = "Sending...";
+          status.hidden = true;
+          status.removeAttribute("data-state");
+          const organisation = String(data.get("organisation") || "").trim();
+          const engagement = String(data.get("engagement") || "").trim();
+          const body = [
+            `Name: ${String(data.get("name") || "").trim()}`,
+            `Work email: ${String(data.get("email") || "").trim()}`,
+            `Organisation: ${organisation || "Not given"}`,
+            `Engagement: ${engagement || "Not given"}`,
+            "",
+            String(data.get("summary") || "").trim(),
+          ].join("\n");
+          const subject = String(data.get("_subject") || "Westerly AI scoping brief");
+          const href = `mailto:general@westerlyai.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          window.location.href = href;
+          status.dataset.state = "success";
+          status.textContent = "Your mail app is opening with this brief. Send that email, and we'll reply within one business day.";
+          button.disabled = false;
+          button.textContent = idleLabel;
+          status.hidden = false;
+        });
+      }
+    </script>
   </main>
   <footer class="site-footer">
     <div class="wrap">
