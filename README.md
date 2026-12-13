@@ -36,4 +36,4 @@ Upload the contents of `dist/` to any static host. There is no server process an
 - Netlify, Cloudflare Pages, or GitHub Pages: build command `npm run build`, output directory `dist`.
 - Any web server: serve `dist/` as the site root.
 
-Before go-live, replace the placeholder address `hello@example.com` in `src/pages/index.astro`. When the production domain is known, point the Open Graph and Twitter image tags in `src/layouts/Base.astro` at the absolute `https://…/og.png` URL.
+The contact address is hello@westerlyai.com.au. When you want social previews to use an absolute image URL, point the Open Graph and Twitter image tags in `src/layouts/Base.astro` at `https://westerlyai.com.au/og.png`.
