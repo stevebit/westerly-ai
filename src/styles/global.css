@@ -339,35 +339,81 @@ a:hover {
 
 .hero {
   background: var(--bg);
-  padding-block: 4.5rem 4rem;
+  padding-block: 2.5rem 3.5rem;
 }
 
-.hero-inner {
-  max-width: 54rem;
-  text-align: center;
+.hero-frame {
+  position: relative;
+  overflow: hidden;
+  min-height: 32rem;
+  border-radius: var(--radius-tile);
+  background: #1d1d1f;
+  isolation: isolate;
+}
+
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 15, 0.5) 0%,
+    rgba(13, 13, 15, 0.62) 48%,
+    rgba(13, 13, 15, 0.38) 100%
+  );
+}
+
+.hero-frame img,
+.hero-frame video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 32% center;
+}
+
+.hero-frame img {
+  display: block;
+}
+
+.hero-frame video {
+  display: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 36rem;
+  padding: 2.25rem 1.5rem 2.5rem;
+  color: #f5f5f7;
+  text-align: left;
 }
 
 .hero-kicker {
-  margin-bottom: 1rem;
-  color: var(--ink-secondary);
+  margin-bottom: 0.85rem;
+  color: rgba(245, 245, 247, 0.72);
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: -0.005em;
 }
 
 .hero h1 {
-  margin-inline: auto;
-  max-width: 14em;
+  max-width: 11em;
+  color: #f5f5f7;
 }
 
 .hero h1 .muted {
-  color: var(--ink-secondary);
+  color: rgba(245, 245, 247, 0.62);
 }
 
 .hero-lede {
-  max-width: 39rem;
-  margin: 1.5rem auto 0;
-  color: var(--ink-secondary);
+  max-width: 34rem;
+  margin: 1.15rem 0 0;
+  color: rgba(245, 245, 247, 0.84);
   font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem);
   line-height: 1.48;
   letter-spacing: -0.014em;
@@ -377,16 +423,34 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 1rem 1.75rem;
-  margin-top: 2.25rem;
+  justify-content: flex-start;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.hero .button {
+  background: #fff;
+  color: #1d1d1f;
+}
+
+.hero .button:hover {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+
+.hero .text-link {
+  color: #fff;
+}
+
+.hero .text-link:hover {
+  color: #fff;
 }
 
 .pillars {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem 2rem;
-  margin-top: 4.5rem;
+  margin-top: 3rem;
   padding-top: 2rem;
   border-top: 1px solid var(--line);
   text-align: left;
@@ -867,12 +931,32 @@ a:hover {
   }
 
   .hero {
-    padding-block: 7rem 5.5rem;
+    padding-block: 3.25rem 4.5rem;
+  }
+
+  .hero-frame {
+    min-height: 36rem;
+    border-radius: 32px;
+  }
+
+  .hero-frame::before {
+    background: linear-gradient(
+      100deg,
+      rgba(13, 13, 15, 0.84) 0%,
+      rgba(13, 13, 15, 0.62) 34%,
+      rgba(13, 13, 15, 0.18) 62%,
+      rgba(13, 13, 15, 0) 100%
+    );
+  }
+
+  .hero-copy {
+    max-width: 38rem;
+    padding: 3.5rem 3.25rem;
   }
 
   .pillars {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 5.5rem;
+    margin-top: 3.5rem;
   }
 
   .section {
@@ -917,7 +1001,15 @@ a:hover {
 
 @media (min-width: 960px) {
   .hero {
-    padding-block: 8.5rem 6rem;
+    padding-block: 4rem 5rem;
+  }
+
+  .hero-frame {
+    min-height: 38rem;
+  }
+
+  .hero-copy {
+    padding: 4.25rem 4rem;
   }
 
   .tile-wide {
@@ -959,16 +1051,112 @@ a:hover {
 /* Motion */
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion .reveal {
-    opacity: 0;
-    transform: translateY(14px);
+  .motion .hero-frame img {
+    transform-origin: 42% 62%;
+    animation: hero-drift 28s ease-in-out infinite alternate;
   }
 
-  .motion .reveal.is-in {
+  .motion .hero-video.is-ready {
+    display: block;
+  }
+
+  .motion .hero-video.is-ready + img {
+    position: absolute;
+    inset: auto;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    animation: none;
+  }
+
+  .motion .reveal :is(
+    .section-head,
+    .approach-head,
+    .contact-copy,
+    .tile,
+    .step,
+    .capability,
+    .fit-card,
+    .principles > li,
+    .brief
+  ) {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .motion .reveal.is-in :is(
+    .section-head,
+    .approach-head,
+    .contact-copy,
+    .tile,
+    .step,
+    .capability,
+    .fit-card,
+    .principles > li,
+    .brief
+  ) {
     opacity: 1;
     transform: none;
-    transition: opacity 0.65s cubic-bezier(0.25, 0.1, 0.25, 1),
-      transform 0.65s cubic-bezier(0.25, 0.1, 0.25, 1);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .motion .reveal.is-in :is(.tile, .step, .capability, .fit-card, .principles > li):nth-child(1) {
+    transition-delay: 70ms;
+  }
+
+  .motion .reveal.is-in :is(.tile, .step, .capability, .fit-card, .principles > li):nth-child(2) {
+    transition-delay: 140ms;
+  }
+
+  .motion .reveal.is-in :is(.tile, .step, .capability, .fit-card, .principles > li):nth-child(3) {
+    transition-delay: 210ms;
+  }
+
+  .motion .reveal.is-in :is(.tile, .step, .capability, .fit-card, .principles > li):nth-child(4) {
+    transition-delay: 280ms;
+  }
+
+  .motion .reveal.is-in :is(.tile, .step, .capability, .fit-card, .principles > li):nth-child(5) {
+    transition-delay: 350ms;
+  }
+
+  .motion .reveal.is-in :is(.tile, .step, .capability, .fit-card, .principles > li):nth-child(6) {
+    transition-delay: 420ms;
+  }
+
+  .motion .reveal.is-in .brief {
+    transition-delay: 80ms;
+  }
+
+  .motion .reveal:focus-within :is(
+    .section-head,
+    .approach-head,
+    .contact-copy,
+    .tile,
+    .step,
+    .capability,
+    .fit-card,
+    .principles > li,
+    .brief
+  ) {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.045) translate3d(1%, 0.4%, 0);
+  }
+
+  to {
+    transform: scale(1.045) translate3d(-1%, -0.4%, 0);
   }
 }
 
