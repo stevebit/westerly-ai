@@ -1,173 +1,371 @@
 ---
 import Base from "../layouts/Base.astro";
+
+const email = "general@westerlyai.com.au";
+
+const flagships = [
+  {
+    id: "build",
+    tag: "Flagship",
+    term: "6 weeks",
+    title: "6-Week Production Build",
+    summary: "We take one AI or ML workflow from a prototype or a specification into production, inside your environment.",
+    includes: [
+      "An evaluation harness built from your own cases",
+      "Guardrails on inputs, outputs, and actions",
+      "Observability for quality, cost, and latency",
+      "Deployment into your cloud and your stack",
+      "A handover your team can run without us",
+    ],
+    outcome: "A workflow in daily use, and a team that owns it.",
+    engagement: "6-Week Production Build",
+    cta: "Scope a build",
+  },
+  {
+    id: "review",
+    tag: "Flagship",
+    term: "Before you commit budget",
+    title: "Second-Opinion Review",
+    summary: "An independent senior technical review of an AI architecture, a vendor proposal, or a stalled initiative.",
+    includes: [
+      "Architecture and data-flow review",
+      "A check of vendor claims against your use case",
+      "Diagnosis of why an initiative has stalled",
+      "Risks ranked by the cost of being wrong",
+      "A written recommendation: proceed, change, or stop",
+    ],
+    outcome: "A clear view of the risk before you spend more.",
+    engagement: "Second-Opinion Review",
+    cta: "Request a review",
+  },
+];
+
+const audit = {
+  term: "2 weeks",
+  title: "2-Week Readiness Audit",
+  summary: "A production-readiness and evaluation review of a system you already have.",
+  checks: ["Reliability", "Evaluation coverage", "Guardrails", "Cost and latency", "Deployment readiness"],
+  outcome: "A written finding on what holds, what does not, and what to fix first.",
+  engagement: "2-Week Readiness Audit",
+};
+
+const weeks = [
+  { when: "Week 1", title: "Scope and baseline", text: "Agree the workflow, the measures of success, and the first evaluation set." },
+  { when: "Weeks 2–3", title: "Build against the evaluation", text: "Ship the core path. Every change runs through the harness." },
+  { when: "Week 4", title: "Guardrails", text: "Add limits, fallbacks, and human review where the risk is high." },
+  { when: "Week 5", title: "Observability", text: "Instrument quality, cost, and latency, then test the edge cases." },
+  { when: "Week 6", title: "Handover", text: "Runbooks, walkthroughs, and a system your team runs without us." },
+];
+
+const capabilities = [
+  {
+    title: "Evaluation harnesses",
+    text: "Test sets drawn from your own cases, scored the same way on every release.",
+    icon: ["M4 19h16", "M7 15l3-4 3 2 4-6", "M17 7h2v2"],
+  },
+  {
+    title: "Guardrails",
+    text: "Limits on what the system reads, says, and does, with a safe fallback when it is unsure.",
+    icon: ["M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z", "M9 12l2 2 4-4"],
+  },
+  {
+    title: "Observability",
+    text: "Traces, quality signals, and spend you can see after launch, not just in testing.",
+    icon: ["M3 12h4l2-5 4 10 2-5h6"],
+  },
+  {
+    title: "LLM workflows",
+    text: "Retrieval, extraction, and drafting that cite their sources and hand off to a person.",
+    icon: ["M5 5h14v10H9l-4 4V5z", "M9 9h6", "M9 12h4"],
+  },
+  {
+    title: "Applied machine learning",
+    text: "Forecasting, classification, and ranking models built to be questioned and explained.",
+    icon: ["M4 20V10", "M10 20V4", "M16 20v-7", "M22 20H2"],
+  },
+  {
+    title: "Cost and latency",
+    text: "Model choice, caching, and batching sized to your budget and the response time you need.",
+    icon: ["M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "M12 9v4l2.5 2.5", "M10 2h4"],
+  },
+];
+
+const goodFit = [
+  "A prototype works in a demo, but not yet in daily use.",
+  "A vendor or internal team has proposed an AI system, and you want an independent view.",
+  "An initiative has stalled, and you need to know why.",
+  "You need evidence that a system is reliable before it goes live.",
+];
+
+const notFit = [
+  "Strategy decks with no build behind them.",
+  "A generic chatbot for its own sake.",
+  "Work that nobody will own after launch.",
+];
+
+const principles = [
+  { title: "Senior, hands-on delivery", text: "The people who advise you also build the system." },
+  { title: "Honest about limits", text: "We tell you what the system can do here, and what it cannot." },
+  { title: "Evaluation before release", text: "A workflow ships when the evaluation covers the cases that matter, not when a demo looks right." },
+  { title: "Built to hand over", text: "Checks, limits, and observability are in the build, so your team can run it." },
+];
 ---
 
 <Base>
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" aria-label="Westerly AI home">
         <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="4" fill="#072833"></rect>
+          <rect width="32" height="32" rx="7" fill="#072833"></rect>
           <circle cx="21" cy="13" r="4.5" fill="#e2ac4f"></circle>
           <path d="M4 19.5h24" stroke="#e2ac4f" stroke-width="1.6"></path>
-          <path
-            d="M3 24c4.2-3.2 8-3.2 12.2 0s8.2 3.2 13.8 0"
-            fill="none"
-            stroke="#d5e6e2"
-            stroke-width="1.4"
-            stroke-linecap="round"></path>
+          <path d="M3 24c4.2-3.2 8-3.2 12.2 0s8.2 3.2 13.8 0" fill="none" stroke="#d5e6e2" stroke-width="1.4" stroke-linecap="round"></path>
         </svg>
         <span>Westerly <span class="brand-ai">AI</span></span>
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#services">Services</a>
-        <a href="#approach">Approach</a>
-        <a href="#contact">Contact</a>
+        <a href="#build">How a build runs</a>
+        <a href="#capabilities">Capabilities</a>
+        <a class="nav-cta" href="#contact">Scoping brief</a>
       </nav>
     </div>
   </header>
+
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
+      <svg class="hero-sea" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 120c120-40 240 40 360 10s240-70 360-20 240 60 360 10 240-50 360-10v150H0z" fill="#0d4757" opacity="0.55"></path>
+        <path d="M0 170c140-30 260 30 400 6s260-50 400-10 260 40 400 6 160-30 240-14v102H0z" fill="#0a3644"></path>
+        <path d="M0 150c140-30 260 30 400 6s260-50 400-10 260 40 400 6 160-30 240-14" fill="none" stroke="#d5e6e2" stroke-opacity="0.25" stroke-width="1.5"></path>
+      </svg>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker">Perth, Western Australia</p>
-          <h1 id="hero-heading">Practical AI for <span class="sun">serious</span> work.</h1>
-          <p class="lede">
-            Westerly AI is a Perth practice that takes AI and ML workflows into production, and reviews the technical case before you commit more budget.
+          <p class="eyebrow">Perth, Western Australia</p>
+          <h1 id="hero-heading">Production AI that <span class="sun">holds up</span> after launch.</h1>
+          <p class="hero-lede">
+            Westerly AI is a senior engineering practice. We take AI and ML workflows into production with evaluation, guardrails, and observability. We also give independent reviews before you commit more budget.
           </p>
-          <a class="button" href="#contact">Start a conversation</a>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Send a scoping brief</a>
+            <a class="button button-ghost" href="#services">See the services</a>
+          </div>
         </div>
-        <div class="hero-art">
-          <svg viewBox="0 0 640 400" role="img" aria-labelledby="coast-title" focusable="false">
-            <title id="coast-title">Abstract west coast horizon with a low sun, wind lines, and ocean swells.</title>
-            <defs>
-              <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#e2ac4f" stop-opacity="0.45"></stop>
-                <stop offset="55%" stop-color="#e2ac4f" stop-opacity="0.08"></stop>
-                <stop offset="100%" stop-color="#e2ac4f" stop-opacity="0"></stop>
-              </radialGradient>
-            </defs>
-            <g fill="none" stroke="#d5e6e2" stroke-linecap="round">
-              <path d="M36 46h150" stroke-width="1.4" opacity="0.45"></path>
-              <path d="M36 74h96" stroke-width="1.4" opacity="0.3"></path>
-              <path d="M250 58h230" stroke-width="1.4" opacity="0.5"></path>
-              <path d="M310 90h250" stroke-width="1.4" opacity="0.4"></path>
-              <path d="M180 122h300" stroke-width="1.5" opacity="0.35"></path>
-            </g>
-            <circle cx="446" cy="196" r="118" fill="url(#sun-glow)"></circle>
-            <circle cx="446" cy="196" r="64" fill="#e2ac4f"></circle>
-            <path d="M0 248c78-34 132 36 214 4 78-30 120-46 198-6 78 40 148 10 228-28v182H0V248Z" fill="#14586a"></path>
-            <path d="M0 304c96-36 168 40 268 8 92-30 140 18 236-2 62-12 96 6 136 10v80H0V304Z" fill="#0a3340"></path>
-            <path d="M0 286c70 26 140-18 214 10s150 34 228 2 140-24 198 12" fill="none" stroke="#d5e6e2" stroke-width="1.6" opacity="0.4"></path>
-          </svg>
+
+        <aside class="release-card" aria-label="Illustrative release check">
+          <div class="release-head">
+            <span class="release-title">Release check</span>
+            <span class="release-tag">Illustrative</span>
+          </div>
+          <ol class="release-list">
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="release-name">Evaluation set</span>
+              <span class="release-note">Your own cases</span>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="release-name">Guardrails</span>
+              <span class="release-note">Inputs, outputs, actions</span>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="release-name">Observability</span>
+              <span class="release-note">Quality, cost, latency</span>
+            </li>
+            <li>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="release-name">Handover</span>
+              <span class="release-note">Runbooks, walkthroughs</span>
+            </li>
+          </ol>
+          <p class="release-foot">Every build ships with these four in place.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="strip" aria-label="Focus areas">
+      <div class="wrap strip-row">
+        <span>Production delivery</span>
+        <span>Evaluation harnesses</span>
+        <span>Guardrails</span>
+        <span>Observability</span>
+        <span>Senior technical review</span>
+      </div>
+    </div>
+
+    <section class="section reveal" id="services" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2 id="services-heading">Two flagship engagements, and a short audit.</h2>
+          <p class="section-lede">Each one has a fixed scope and a clear deliverable. You know what you are buying before we start.</p>
+        </div>
+
+        <div class="offers">
+          {flagships.map((offer, index) => (
+            <article class={`offer ${index === 0 ? "offer-dark" : "offer-light"}`} id={`offer-${offer.id}`}>
+              <div class="offer-meta">
+                <span class="chip">{offer.tag}</span>
+                <span class="offer-term">{offer.term}</span>
+              </div>
+              <h3>{offer.title}</h3>
+              <p class="offer-summary">{offer.summary}</p>
+              <p class="offer-label">What you get</p>
+              <ul class="checks">
+                {offer.includes.map((item) => <li>{item}</li>)}
+              </ul>
+              <p class="offer-outcome">{offer.outcome}</p>
+              <a class="offer-link" href="#contact" data-engagement={offer.engagement}>{offer.cta} <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+
+          <article class="offer offer-wide" id="offer-audit">
+            <div class="audit-intro">
+              <div class="offer-meta">
+                <span class="chip chip-soft">Shorter engagement</span>
+                <span class="offer-term">{audit.term}</span>
+              </div>
+              <h3>{audit.title}</h3>
+              <p class="offer-summary">{audit.summary}</p>
+            </div>
+            <div class="audit-body">
+              <p class="offer-label">What we assess</p>
+              <ul class="audit-checks">
+                {audit.checks.map((item) => <li>{item}</li>)}
+              </ul>
+              <p class="offer-outcome">{audit.outcome}</p>
+              <a class="offer-link" href="#contact" data-engagement={audit.engagement}>Book an audit <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section reveal" id="services" aria-labelledby="services-heading">
+    <section class="section section-tinted reveal" id="build" aria-labelledby="build-heading">
       <div class="wrap">
-        <p class="kicker">Services</p>
-        <h2 id="services-heading">What we do</h2>
-        <p class="intro">Two flagship offers, and a short audit when you need a clear read on a system before you spend more.</p>
-        <ol class="services">
-          <li>
-            <article class="service">
-              <p class="service-index">01</p>
-              <div>
-                <h3>6-Week Production Build</h3>
-                <p>We take an AI or ML workflow from a prototype or a specification into production.</p>
-                <p>You leave with evaluation harnesses, guardrails, observability, and a clean handover to your team.</p>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="service">
-              <p class="service-index">02</p>
-              <div>
-                <h3>Second-Opinion Review</h3>
-                <p>An independent senior technical review of an AI architecture, a vendor proposal, or a stalled initiative.</p>
-                <p>You get a direct view of the risk before you commit further budget.</p>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="service">
-              <p class="service-index">03</p>
-              <div>
-                <h3>2-Week Readiness Audit</h3>
-                <p>A production-readiness and evaluation review. We assess reliability, evaluation coverage, guardrails, cost and latency, and deployment readiness.</p>
-                <p>You get a written finding on what holds, what does not, and what to fix first.</p>
-              </div>
-            </article>
-          </li>
+        <div class="section-head">
+          <p class="eyebrow">How a build runs</p>
+          <h2 id="build-heading">Six weeks, from first case to handover.</h2>
+          <p class="section-lede">The evaluation comes first. Everything after it is measured against your own cases.</p>
+        </div>
+        <ol class="timeline">
+          {weeks.map((week) => (
+            <li>
+              <span class="timeline-when">{week.when}</span>
+              <h3>{week.title}</h3>
+              <p>{week.text}</p>
+            </li>
+          ))}
         </ol>
       </div>
     </section>
 
-    <section class="section reveal" id="approach" aria-labelledby="approach-heading">
+    <section class="section reveal" id="capabilities" aria-labelledby="capabilities-heading">
       <div class="wrap">
-        <p class="kicker">Approach</p>
-        <h2 id="approach-heading">What makes us different</h2>
-        <p class="intro">We would rather be useful than impressive.</p>
-        <ol class="points">
-          <li>
-            <h3>Senior, hands-on delivery</h3>
-            <p>The people who advise you also build the system.</p>
-          </li>
-          <li>
-            <h3>Honest about limits</h3>
-            <p>We will tell you what the system can do here, and what it cannot.</p>
-          </li>
-          <li>
-            <h3>Evaluation before release</h3>
-            <p>A workflow ships when the evaluation covers the cases that matter, not when a demo looks right.</p>
-          </li>
-          <li>
-            <h3>Guardrails and handover</h3>
-            <p>Checks, limits, and observability are in the build. Your team can run the system after we step back.</p>
-          </li>
+        <div class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="capabilities-heading">What we build, and what we check.</h2>
+        </div>
+        <ul class="capabilities">
+          {capabilities.map((item) => (
+            <li class="capability">
+              <svg class="capability-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                {item.icon.map((d) => <path d={d}></path>)}
+              </svg>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-tinted reveal" id="fit" aria-labelledby="fit-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Fit</p>
+          <h2 id="fit-heading">Where we are useful.</h2>
+        </div>
+        <div class="fit">
+          <div class="fit-col">
+            <h3>A good fit</h3>
+            <ul class="checks">
+              {goodFit.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="fit-col fit-no">
+            <h3>Not a fit</h3>
+            <ul class="dashes">
+              {notFit.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="approach" aria-labelledby="approach-heading">
+      <div class="wrap approach">
+        <div>
+          <p class="eyebrow">Approach</p>
+          <h2 id="approach-heading">We would rather be useful than impressive.</h2>
+        </div>
+        <ol class="principles">
+          {principles.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
         </ol>
       </div>
     </section>
 
     <section class="contact reveal" id="contact" aria-labelledby="contact-heading">
       <div class="wrap contact-grid">
-        <div>
-          <p class="kicker">Contact</p>
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
           <h2 id="contact-heading">Tell us what you are weighing up.</h2>
-          <p class="lede">
-            If you need a production build, a second opinion, or a readiness audit, write to us. We will give you a straight answer, and a careful first step if you want one.
+          <p class="contact-lede">
+            Send a short brief. We will give you a straight answer, and a careful first step if you want one.
           </p>
           <p class="contact-mail">
-            Or write directly to <a href="mailto:general@westerlyai.com.au">general@westerlyai.com.au</a>
+            Or write directly to <a href={`mailto:${email}`}>{email}</a>
           </p>
         </div>
-        <form class="brief" id="scoping-brief" action="mailto:general@westerlyai.com.au" method="post" enctype="text/plain">
+
+        <form class="brief" id="scoping-brief" action={`mailto:${email}`} method="post" enctype="text/plain">
+          <p class="brief-title">Quick scoping brief</p>
           <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="_subject" value="Westerly AI scoping brief" />
-          <label>
-            Name
-            <input type="text" name="name" autocomplete="name" required />
-          </label>
-          <label>
-            Work email
-            <input type="email" name="email" autocomplete="email" required />
-          </label>
-          <label>
-            Organisation
-            <input type="text" name="organisation" autocomplete="organization" />
-          </label>
-          <label>
-            Engagement type
-            <select name="engagement">
-              <option value="">Select an engagement</option>
-              <option>6-Week Production Build</option>
-              <option>Second-Opinion Review</option>
-              <option>2-Week Readiness Audit</option>
-              <option>Other / Not sure yet</option>
-            </select>
-          </label>
+          <div class="brief-row">
+            <label>
+              Name
+              <input type="text" name="name" autocomplete="name" required />
+            </label>
+            <label>
+              Work email
+              <input type="email" name="email" autocomplete="email" required />
+            </label>
+          </div>
+          <div class="brief-row">
+            <label>
+              Organisation
+              <input type="text" name="organisation" autocomplete="organization" />
+            </label>
+            <label>
+              Engagement type
+              <select name="engagement">
+                <option value="">Select an engagement</option>
+                <option>6-Week Production Build</option>
+                <option>Second-Opinion Review</option>
+                <option>2-Week Readiness Audit</option>
+                <option>Other / Not sure yet</option>
+              </select>
+            </label>
+          </div>
           <label>
             Brief summary
             <textarea name="summary" rows="5" required placeholder="What are you trying to ship, review, or decide?"></textarea>
@@ -177,47 +375,63 @@ import Base from "../layouts/Base.astro";
         </form>
       </div>
     </section>
-    <script is:inline>
-      const form = document.querySelector("#scoping-brief");
-      if (form instanceof HTMLFormElement) {
-        const button = form.querySelector("button");
-        const status = form.querySelector(".form-status");
-        form.addEventListener("submit", (event) => {
-          event.preventDefault();
-          if (!(button instanceof HTMLButtonElement) || !(status instanceof HTMLElement)) return;
-          const data = new FormData(form);
-          if (String(data.get("_gotcha") || "").trim()) return;
-          const idleLabel = button.textContent;
-          button.disabled = true;
-          button.textContent = "Sending...";
-          status.hidden = true;
-          status.removeAttribute("data-state");
-          const organisation = String(data.get("organisation") || "").trim();
-          const engagement = String(data.get("engagement") || "").trim();
-          const body = [
-            `Name: ${String(data.get("name") || "").trim()}`,
-            `Work email: ${String(data.get("email") || "").trim()}`,
-            `Organisation: ${organisation || "Not given"}`,
-            `Engagement: ${engagement || "Not given"}`,
-            "",
-            String(data.get("summary") || "").trim(),
-          ].join("\n");
-          const subject = String(data.get("_subject") || "Westerly AI scoping brief");
-          const href = `mailto:general@westerlyai.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-          window.location.href = href;
-          status.dataset.state = "success";
-          status.textContent = "Your mail app is opening with this brief. Send that email, and we'll reply within one business day.";
-          button.disabled = false;
-          button.textContent = idleLabel;
-          status.hidden = false;
-        });
-      }
-    </script>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap">
-      <p>Westerly AI, a business name of Disano Enterprises Pty Ltd, ABN 53 643 241 632</p>
-      <p>© 2026 Westerly AI</p>
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Westerly <span class="brand-ai">AI</span></p>
+        <p>Production AI and ML engineering. Perth, Western Australia.</p>
+      </div>
+      <div class="footer-meta">
+        <a href={`mailto:${email}`}>{email}</a>
+        <p>Westerly AI, a business name of Disano Enterprises Pty Ltd, ABN 53 643 241 632</p>
+        <p>© 2026 Westerly AI</p>
+      </div>
     </div>
   </footer>
+
+  <script is:inline>
+    const form = document.querySelector("#scoping-brief");
+    if (form instanceof HTMLFormElement) {
+      const button = form.querySelector("button");
+      const status = form.querySelector(".form-status");
+      const select = form.querySelector("select[name=engagement]");
+
+      document.querySelectorAll("[data-engagement]").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (select instanceof HTMLSelectElement) select.value = link.getAttribute("data-engagement") || "";
+        });
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!(button instanceof HTMLButtonElement) || !(status instanceof HTMLElement)) return;
+        const data = new FormData(form);
+        if (String(data.get("_gotcha") || "").trim()) return;
+        const idleLabel = button.textContent;
+        button.disabled = true;
+        button.textContent = "Sending...";
+        status.hidden = true;
+        status.removeAttribute("data-state");
+        const organisation = String(data.get("organisation") || "").trim();
+        const engagement = String(data.get("engagement") || "").trim();
+        const body = [
+          `Name: ${String(data.get("name") || "").trim()}`,
+          `Work email: ${String(data.get("email") || "").trim()}`,
+          `Organisation: ${organisation || "Not given"}`,
+          `Engagement: ${engagement || "Not given"}`,
+          "",
+          String(data.get("summary") || "").trim(),
+        ].join("\n");
+        const subject = String(data.get("_subject") || "Westerly AI scoping brief");
+        window.location.href = `mailto:general@westerlyai.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.dataset.state = "success";
+        status.textContent = "Your mail app is opening with this brief. Send that email, and we'll reply within one business day.";
+        button.disabled = false;
+        button.textContent = idleLabel;
+        status.hidden = false;
+      });
+    }
+  </script>
 </Base>
