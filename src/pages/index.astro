@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
+import hero from "../assets/hero.jpg";
+import heroVideo from "../assets/hero.mp4";
 
 const email = "general@westerlyai.com.au";
 
@@ -192,20 +194,66 @@ const principles = [
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="wrap hero-inner">
-        <p class="hero-kicker">Perth, Western Australia</p>
-        <h1 id="hero-heading">
-          Production AI that <span class="muted">holds up after launch.</span>
-        </h1>
-        <p class="hero-lede">
-          Westerly AI is a senior engineering practice. We take AI and ML workflows into production with evaluation, guardrails, and observability—and give independent reviews before you commit more budget.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#contact">Send a scoping brief</a>
-          <a class="text-link" href="#services">
-            See the services <span class="chev" aria-hidden="true">›</span>
-          </a>
+      <div class="wrap">
+        <div class="hero-frame">
+          <video
+            class="hero-video"
+            muted
+            autoplay
+            loop
+            playsinline
+            poster={hero.src}
+            width={hero.width}
+            height={hero.height}
+            data-src={heroVideo}
+            aria-hidden="true"
+          ></video>
+          <img
+            src={hero.src}
+            width={hero.width}
+            height={hero.height}
+            alt="Charcoal field with a dense orange network of nodes, brighter on the left and fading to the right."
+            decoding="async"
+          />
+          <div class="hero-copy">
+            <p class="hero-kicker">Perth, Western Australia</p>
+            <h1 id="hero-heading">
+              Production AI that <span class="muted">holds up after launch.</span>
+            </h1>
+            <p class="hero-lede">
+              Westerly AI is a senior engineering practice. We take AI and ML workflows into production with evaluation, guardrails, and observability—and give independent reviews before you commit more budget.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#contact">Send a scoping brief</a>
+              <a class="text-link" href="#services">
+                See the services <span class="chev" aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
         </div>
+        <script is:inline>
+          {
+            const video = document.querySelector(".hero-video");
+            if (
+              video instanceof HTMLVideoElement &&
+              document.documentElement.classList.contains("motion")
+            ) {
+              const src = video.dataset.src;
+              if (src) {
+                const drop = () => video.remove();
+                video.addEventListener("error", drop);
+                video.addEventListener(
+                  "loadeddata",
+                  () => {
+                    video.play().then(() => video.classList.add("is-ready")).catch(drop);
+                  },
+                  { once: true }
+                );
+                video.src = src;
+              }
+            }
+          }
+        </script>
 
         <dl class="pillars" aria-label="Included in every production build">
           {pillars.map((pillar) => (
