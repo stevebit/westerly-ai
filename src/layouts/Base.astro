@@ -1,14 +1,13 @@
 ---
 import "../styles/global.css";
-import frauncesUrl from "../../node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2";
 import outfitUrl from "../../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2";
 import outfitMediumUrl from "../../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2";
+import outfitSemiboldUrl from "../../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2";
 
-const title = "Westerly AI | Production AI in Perth";
+const title = "Westerly AI | Production AI and ML engineering in Perth";
 const description =
-  "Westerly AI is a Perth practice for production AI and ML delivery, evaluation, and senior technical review.";
-const imageAlt =
-  "Westerly AI. Practical AI for serious work. Perth, Western Australia.";
+  "Westerly AI takes AI and ML workflows into production with evaluation, guardrails, and observability, and gives independent senior reviews before you commit more budget.";
+const imageAlt = "Westerly AI logo: a westward arrow joined to an orange network of nodes.";
 ---
 
 <!doctype html>
@@ -23,13 +22,13 @@ const imageAlt =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#072833" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content="index, follow" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={outfitUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={outfitMediumUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={outfitSemiboldUrl} as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content="Westerly AI" />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
