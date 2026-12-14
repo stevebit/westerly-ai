@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
 
 const email = "general@westerlyai.com.au";
 
@@ -117,13 +118,7 @@ const principles = [
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Westerly AI home">
-        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <rect width="32" height="32" rx="7" fill="#072833"></rect>
-          <circle cx="21" cy="13" r="4.5" fill="#e2ac4f"></circle>
-          <path d="M4 19.5h24" stroke="#e2ac4f" stroke-width="1.6"></path>
-          <path d="M3 24c4.2-3.2 8-3.2 12.2 0s8.2 3.2 13.8 0" fill="none" stroke="#d5e6e2" stroke-width="1.4" stroke-linecap="round"></path>
-        </svg>
-        <span>Westerly <span class="brand-ai">AI</span></span>
+        <Logo />
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#services">Services</a>
@@ -136,10 +131,25 @@ const principles = [
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <svg class="hero-sea" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 120c120-40 240 40 360 10s240-70 360-20 240 60 360 10 240-50 360-10v150H0z" fill="#0d4757" opacity="0.55"></path>
-        <path d="M0 170c140-30 260 30 400 6s260-50 400-10 260 40 400 6 160-30 240-14v102H0z" fill="#0a3644"></path>
-        <path d="M0 150c140-30 260 30 400 6s260-50 400-10 260 40 400 6 160-30 240-14" fill="none" stroke="#d5e6e2" stroke-opacity="0.25" stroke-width="1.5"></path>
+      <svg class="hero-net" viewBox="0 0 1000 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.5">
+          <path d="M420 90 610 40 760 150 930 70M610 40 640 260 760 150 900 330 640 260 520 420 700 560 900 330M420 90 640 260M520 420 300 520M700 560 960 600M930 70 980 230 900 330"></path>
+        </g>
+        <g fill="#ffffff" fill-opacity="0.16">
+          <circle cx="420" cy="90" r="5"></circle>
+          <circle cx="930" cy="70" r="5"></circle>
+          <circle cx="980" cy="230" r="5"></circle>
+          <circle cx="300" cy="520" r="5"></circle>
+          <circle cx="960" cy="600" r="5"></circle>
+          <circle cx="520" cy="420" r="5"></circle>
+        </g>
+        <g fill="#f26a1f">
+          <circle cx="610" cy="40" r="6" fill-opacity="0.7"></circle>
+          <circle cx="760" cy="150" r="6" fill-opacity="0.7"></circle>
+          <circle cx="640" cy="260" r="6" fill-opacity="0.7"></circle>
+          <circle cx="900" cy="330" r="6" fill-opacity="0.7"></circle>
+          <circle cx="700" cy="560" r="6" fill-opacity="0.5"></circle>
+        </g>
       </svg>
       <div class="wrap hero-grid">
         <div class="hero-copy">
@@ -380,7 +390,7 @@ const principles = [
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <p class="footer-brand">Westerly <span class="brand-ai">AI</span></p>
+        <p class="footer-brand"><Logo /></p>
         <p>Production AI and ML engineering. Perth, Western Australia.</p>
       </div>
       <div class="footer-meta">

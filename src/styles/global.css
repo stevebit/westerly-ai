@@ -1,13 +1,4 @@
 @font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../../node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
   font-family: "Outfit";
   font-style: normal;
   font-weight: 400;
@@ -25,25 +16,33 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --paper: #f5f0e7;
-  --paper-raised: #fcfaf5;
-  --paper-tint: #ece5d8;
-  --ink: #10252d;
-  --ink-soft: #4a626c;
-  --ocean-deep: #061e27;
-  --ocean: #0a3340;
-  --tide: #0f5566;
-  --glass: #d5e6e2;
-  --gold: #e2ac4f;
-  --gold-soft: #f0c56a;
-  --gold-ink: #7a4f12;
-  --line: rgba(16, 37, 45, 0.12);
-  --line-dark: rgba(213, 230, 226, 0.16);
+  --paper: #fafaf8;
+  --paper-raised: #ffffff;
+  --paper-tint: #f1f1ee;
+  --ink: #24262a;
+  --ink-soft: #5b5f66;
+  --charcoal-deep: #141518;
+  --charcoal: #1f2125;
+  --mist: #c9ccd1;
+  --accent: #f26a1f;
+  --accent-soft: #ff8a4c;
+  --accent-ink: #b1450a;
+  --line: rgba(36, 38, 42, 0.12);
+  --line-dark: rgba(226, 228, 231, 0.14);
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(6, 30, 39, 0.06), 0 18px 40px -24px rgba(6, 30, 39, 0.35);
+  --shadow: 0 1px 2px rgba(20, 21, 24, 0.05), 0 18px 40px -24px rgba(20, 21, 24, 0.3);
   --header-offset: 5rem;
-  --serif: Fraunces, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+  --display: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   --sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
   color-scheme: light;
 }
@@ -84,7 +83,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -119,21 +118,21 @@ ol {
 }
 
 a {
-  color: var(--tide);
+  color: var(--accent-ink);
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--ocean-deep);
+  color: var(--charcoal-deep);
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold-ink);
+  outline: 3px solid var(--accent-ink);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--accent);
   color: var(--ink);
 }
 
@@ -172,10 +171,10 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(6, 30, 39, 0.97);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: saturate(140%) blur(12px);
   -webkit-backdrop-filter: saturate(140%) blur(12px);
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .bar {
@@ -189,34 +188,41 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
   min-height: 44px;
-  color: var(--paper);
+  color: var(--ink);
   text-decoration: none;
-  font-family: var(--serif);
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 1.35rem;
 }
 
 .brand:hover {
-  color: var(--paper);
+  color: var(--ink);
 }
 
-.brand-ai {
-  font-family: var(--sans);
-  font-size: 0.7em;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  color: var(--gold);
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  line-height: 1;
 }
 
-.mark {
-  width: 1.9rem;
-  height: 1.9rem;
+.logo-mark {
+  width: 2.1em;
+  height: 1.14em;
   flex: none;
-  box-shadow: 0 0 0 1px var(--line-dark);
-  border-radius: 7px;
+}
+
+.logo-word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.logo-ai {
+  width: 0.93em;
+  height: 0.7em;
+  flex: none;
 }
 
 .nav {
@@ -229,28 +235,28 @@ a:hover {
   display: none;
   align-items: center;
   min-height: 44px;
-  color: var(--glass);
+  color: var(--ink-soft);
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
 }
 
 .nav a:hover {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .nav .nav-cta {
   display: inline-flex;
   min-height: 40px;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid rgba(226, 172, 79, 0.55);
+  padding: 0.45rem 1rem;
   border-radius: 999px;
-  color: var(--gold);
+  background: var(--ink);
+  color: #fff;
 }
 
 .nav .nav-cta:hover {
-  background: var(--gold);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--charcoal-deep);
 }
 
 /* Buttons */
@@ -264,7 +270,7 @@ a:hover {
   padding: 0.75rem 1.35rem;
   border: 0;
   border-radius: 999px;
-  background: var(--gold);
+  background: var(--accent);
   color: var(--ink);
   font: inherit;
   font-weight: 500;
@@ -274,7 +280,7 @@ a:hover {
 }
 
 .button:hover {
-  background: var(--gold-soft);
+  background: var(--accent-soft);
   color: var(--ink);
 }
 
@@ -285,11 +291,11 @@ a:hover {
 .button-ghost {
   background: transparent;
   color: var(--paper);
-  box-shadow: inset 0 0 0 1px rgba(213, 230, 226, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(226, 228, 231, 0.35);
 }
 
 .button-ghost:hover {
-  background: rgba(213, 230, 226, 0.1);
+  background: rgba(226, 228, 231, 0.1);
   color: var(--paper);
 }
 
@@ -297,7 +303,7 @@ a:hover {
 
 .eyebrow {
   margin-bottom: 0.9rem;
-  color: var(--tide);
+  color: var(--accent-ink);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -329,7 +335,7 @@ a:hover {
   align-items: center;
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  background: var(--gold);
+  background: var(--accent);
   color: var(--ink);
   font-size: 0.75rem;
   font-weight: 500;
@@ -338,8 +344,8 @@ a:hover {
 }
 
 .chip-soft {
-  background: rgba(15, 85, 102, 0.1);
-  color: var(--tide);
+  background: rgba(36, 38, 42, 0.07);
+  color: var(--ink);
 }
 
 .checks li,
@@ -361,8 +367,8 @@ a:hover {
   width: 1.05rem;
   height: 1.05rem;
   border-radius: 50%;
-  background: var(--gold)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='%2310252d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='%231f2125' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 100% no-repeat;
 }
 
@@ -381,19 +387,20 @@ a:hover {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: 4rem 9rem;
+  padding-block: 4rem 5rem;
   background:
-    radial-gradient(520px 520px at 82% 38%, rgba(226, 172, 79, 0.28), transparent 70%),
-    radial-gradient(900px 500px at 0% 0%, rgba(15, 85, 102, 0.45), transparent 70%),
-    linear-gradient(180deg, var(--ocean-deep) 0%, #08303c 100%);
-  color: var(--paper);
+    radial-gradient(560px 520px at 84% 40%, rgba(242, 106, 31, 0.2), transparent 70%),
+    linear-gradient(180deg, var(--charcoal-deep) 0%, var(--charcoal) 100%);
+  color: #fff;
 }
 
-.hero-sea {
+.hero-net {
   position: absolute;
-  inset: auto 0 0 0;
-  width: 100%;
-  height: 9rem;
+  inset: 0 0 auto auto;
+  width: min(62rem, 100%);
+  height: 100%;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .hero-grid {
@@ -403,7 +410,7 @@ a:hover {
 }
 
 .hero .eyebrow {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .hero h1 {
@@ -411,13 +418,13 @@ a:hover {
 }
 
 .sun {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .hero-lede {
   max-width: 36rem;
   margin-top: 1.5rem;
-  color: rgba(245, 240, 231, 0.86);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 1.15rem;
 }
 
@@ -433,7 +440,7 @@ a:hover {
   padding: 1.5rem;
   border: 1px solid var(--line-dark);
   border-radius: var(--radius);
-  background: rgba(6, 30, 39, 0.55);
+  background: rgba(20, 21, 24, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
@@ -448,12 +455,13 @@ a:hover {
 }
 
 .release-title {
-  font-family: var(--serif);
-  font-size: 1.2rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
 .release-tag {
-  color: rgba(213, 230, 226, 0.6);
+  color: rgba(226, 228, 231, 0.6);
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -473,8 +481,8 @@ a:hover {
   height: 0.7rem;
   margin-top: 0.45rem;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(226, 172, 79, 0.18);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(242, 106, 31, 0.18);
 }
 
 .release-name {
@@ -482,21 +490,21 @@ a:hover {
 }
 
 .release-note {
-  color: rgba(213, 230, 226, 0.7);
+  color: rgba(226, 228, 231, 0.7);
   font-size: 0.925rem;
 }
 
 .release-foot {
   margin-top: 1rem;
-  color: rgba(213, 230, 226, 0.75);
+  color: rgba(226, 228, 231, 0.75);
   font-size: 0.925rem;
 }
 
 /* Focus strip */
 
 .strip {
-  background: var(--ocean-deep);
-  color: var(--glass);
+  background: var(--charcoal-deep);
+  color: var(--mist);
   border-top: 1px solid var(--line-dark);
 }
 
@@ -522,7 +530,7 @@ a:hover {
   width: 0.35rem;
   height: 0.35rem;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
 }
 
 /* Offers */
@@ -542,8 +550,8 @@ a:hover {
 
 .offer-dark {
   background:
-    radial-gradient(420px 260px at 100% 0%, rgba(226, 172, 79, 0.2), transparent 70%),
-    var(--ocean);
+    radial-gradient(420px 260px at 100% 0%, rgba(242, 106, 31, 0.2), transparent 70%),
+    var(--charcoal);
   color: var(--paper);
 }
 
@@ -567,7 +575,7 @@ a:hover {
 }
 
 .offer-dark .offer-term {
-  color: rgba(213, 230, 226, 0.75);
+  color: rgba(226, 228, 231, 0.75);
 }
 
 .offer h3 {
@@ -581,12 +589,12 @@ a:hover {
 }
 
 .offer-dark .offer-summary {
-  color: rgba(245, 240, 231, 0.85);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .offer-label {
   margin: 1.75rem 0 0.85rem;
-  color: var(--tide);
+  color: var(--accent-ink);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -594,15 +602,17 @@ a:hover {
 }
 
 .offer-dark .offer-label {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .offer-outcome {
   margin-top: auto;
   padding-top: 1.75rem;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.2rem;
+  font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .offer-link {
@@ -615,11 +625,11 @@ a:hover {
 }
 
 .offer-dark .offer-link {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .offer-dark .offer-link:hover {
-  color: var(--gold-soft);
+  color: var(--accent-soft);
 }
 
 .audit-checks {
@@ -651,7 +661,7 @@ a:hover {
 .timeline li {
   position: relative;
   padding: 0 0 2rem 2.25rem;
-  border-left: 2px solid rgba(15, 85, 102, 0.25);
+  border-left: 2px solid rgba(36, 38, 42, 0.25);
   margin-left: 0.5rem;
 }
 
@@ -668,14 +678,14 @@ a:hover {
   width: 1.1rem;
   height: 1.1rem;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
   box-shadow: 0 0 0 5px var(--paper-tint);
 }
 
 .timeline-when {
   display: block;
   margin-bottom: 0.35rem;
-  color: var(--tide);
+  color: var(--accent-ink);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -713,9 +723,9 @@ a:hover {
   margin-bottom: 1.1rem;
   padding: 0.5rem;
   border-radius: 10px;
-  background: rgba(15, 85, 102, 0.08);
+  background: rgba(242, 106, 31, 0.1);
   fill: none;
-  stroke: var(--tide);
+  stroke: var(--accent-ink);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -779,7 +789,7 @@ a:hover {
   content: counter(principle, decimal-leading-zero);
   display: block;
   margin-bottom: 0.4rem;
-  color: var(--gold-ink);
+  color: var(--accent-ink);
   font-family: var(--sans);
   font-size: 0.875rem;
   font-weight: 500;
@@ -797,8 +807,8 @@ a:hover {
   padding-block: 4.5rem;
   scroll-margin-top: var(--header-offset);
   background:
-    radial-gradient(600px 400px at 0% 100%, rgba(226, 172, 79, 0.16), transparent 70%),
-    var(--ocean);
+    radial-gradient(600px 400px at 0% 100%, rgba(242, 106, 31, 0.16), transparent 70%),
+    var(--charcoal);
   color: var(--paper);
 }
 
@@ -808,7 +818,7 @@ a:hover {
 }
 
 .contact .eyebrow {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .contact h2 {
@@ -818,13 +828,13 @@ a:hover {
 .contact-lede {
   max-width: 30rem;
   margin-top: 1.25rem;
-  color: rgba(245, 240, 231, 0.86);
+  color: rgba(255, 255, 255, 0.86);
   font-size: 1.125rem;
 }
 
 .contact-mail {
   margin-top: 1.5rem;
-  color: rgba(245, 240, 231, 0.86);
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .contact-mail a {
@@ -833,7 +843,7 @@ a:hover {
 }
 
 .contact-mail a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .brief {
@@ -848,8 +858,9 @@ a:hover {
 }
 
 .brief-title {
-  font-family: var(--serif);
-  font-size: 1.4rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 600;
 }
 
 .brief-row {
@@ -870,7 +881,7 @@ a:hover {
   width: 100%;
   min-height: 48px;
   padding: 0.7rem 0.85rem;
-  border: 1px solid rgba(16, 37, 45, 0.18);
+  border: 1px solid rgba(36, 38, 42, 0.18);
   border-radius: 10px;
   background: #fff;
   color: var(--ink);
@@ -882,8 +893,8 @@ a:hover {
 .brief input:focus,
 .brief select:focus,
 .brief textarea:focus {
-  border-color: var(--tide);
-  box-shadow: 0 0 0 3px rgba(15, 85, 102, 0.15);
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 3px rgba(36, 38, 42, 0.15);
   outline: none;
 }
 
@@ -902,7 +913,7 @@ a:hover {
 }
 
 .form-status {
-  color: var(--tide);
+  color: var(--accent-ink);
   font-size: 0.95rem;
 }
 
@@ -918,8 +929,8 @@ a:hover {
 
 .site-footer {
   padding-block: 2.5rem 3rem;
-  background: var(--ocean-deep);
-  color: rgba(213, 230, 226, 0.75);
+  background: var(--charcoal-deep);
+  color: rgba(226, 228, 231, 0.75);
   font-size: 0.9375rem;
 }
 
@@ -929,9 +940,8 @@ a:hover {
 }
 
 .footer-brand {
-  margin-bottom: 0.4rem;
-  color: var(--paper);
-  font-family: var(--serif);
+  margin-bottom: 0.75rem;
+  color: #fff;
   font-size: 1.25rem;
 }
 
@@ -945,7 +955,7 @@ a:hover {
 }
 
 .footer-meta a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 /* Breakpoints */
@@ -994,11 +1004,7 @@ a:hover {
 
 @media (min-width: 960px) {
   .hero {
-    padding-block: 6rem 11rem;
-  }
-
-  .hero-sea {
-    height: 11rem;
+    padding-block: 6.5rem 7.5rem;
   }
 
   .hero-grid {
@@ -1027,7 +1033,7 @@ a:hover {
     margin-left: 0;
     padding: 2.25rem 0 0;
     border-left: 0;
-    border-top: 2px solid rgba(15, 85, 102, 0.25);
+    border-top: 2px solid rgba(36, 38, 42, 0.25);
   }
 
   .timeline li::before {
