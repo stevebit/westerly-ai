@@ -433,13 +433,7 @@ const principles = [
           </p>
         </div>
 
-        <form
-          class="brief"
-          id="scoping-brief"
-          action={`mailto:${email}`}
-          method="post"
-          enctype="text/plain"
-        >
+        <form class="brief" id="scoping-brief" method="post" action="/api/brief">
           <p class="brief-title">Quick scoping brief</p>
           <input
             class="gotcha"
@@ -520,34 +514,67 @@ const principles = [
         });
       });
 
-      form.addEventListener("submit", (event) => {
+      const showStatus = (state, message) => {
+        status.dataset.state = state;
+        status.textContent = message;
+        status.hidden = false;
+      };
+
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!(button instanceof HTMLButtonElement) || !(status instanceof HTMLElement)) return;
         const data = new FormData(form);
-        if (String(data.get("_gotcha") || "").trim()) return;
+        const payload = {
+          name: String(data.get("name") || "").trim(),
+          email: String(data.get("email") || "").trim(),
+          organisation: String(data.get("organisation") || "").trim(),
+          engagement: String(data.get("engagement") || "").trim(),
+          summary: String(data.get("summary") || "").trim(),
+          _gotcha: String(data.get("_gotcha") || "").trim(),
+        };
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
+        if (!payload._gotcha && (!payload.name || !emailOk || !payload.summary)) {
+          showStatus(
+            "error",
+            "Enter your name, a valid work email, and a brief summary.",
+          );
+          return;
+        }
+
         const idleLabel = button.textContent;
         button.disabled = true;
         button.textContent = "Sending...";
         status.hidden = true;
         status.removeAttribute("data-state");
-        const organisation = String(data.get("organisation") || "").trim();
-        const engagement = String(data.get("engagement") || "").trim();
-        const body = [
-          `Name: ${String(data.get("name") || "").trim()}`,
-          `Work email: ${String(data.get("email") || "").trim()}`,
-          `Organisation: ${organisation || "Not given"}`,
-          `Engagement: ${engagement || "Not given"}`,
-          "",
-          String(data.get("summary") || "").trim(),
-        ].join("\n");
-        const subject = String(data.get("_subject") || "Westerly AI scoping brief");
-        window.location.href = `mailto:general@westerlyai.com.au?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        status.dataset.state = "success";
-        status.textContent =
-          "Your mail app is opening with this brief. Send that email, and we'll reply within one business day.";
-        button.disabled = false;
-        button.textContent = idleLabel;
-        status.hidden = false;
+        try {
+          const response = await fetch("/api/brief", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result.ok === false) {
+            showStatus(
+              "error",
+              result.error ||
+                "We could not save your brief. Please try again, or write to general@westerlyai.com.au.",
+            );
+            return;
+          }
+          form.reset();
+          showStatus(
+            "success",
+            "We received your brief. We will reply within one business day.",
+          );
+        } catch {
+          showStatus(
+            "error",
+            "We could not save your brief. Please try again, or write to general@westerlyai.com.au.",
+          );
+        } finally {
+          button.disabled = false;
+          button.textContent = idleLabel;
+        }
       });
     }
   </script>

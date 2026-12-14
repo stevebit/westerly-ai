@@ -883,6 +883,10 @@ a:hover {
   font-size: 0.9375rem;
 }
 
+.form-status[data-state="error"] {
+  color: #9f2d2d;
+}
+
 .gotcha {
   position: absolute;
   left: -10000px;
