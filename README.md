@@ -4,7 +4,7 @@ Project repository for Westerly AI.
 
 ## Marketing site
 
-The public site is a static [Astro](https://astro.build) page in this repository. It has no backend, blog, or account system.
+The public site is a static [Astro](https://astro.build) page in this repository. It has no blog or account system. The scoping brief form posts to the Azure Functions API in `api/`.
 
 ### Local development
 
@@ -31,9 +31,6 @@ npm run preview
 
 ### Deploy
 
-Upload the contents of `dist/` to any static host. There is no server process and there are no environment variables.
-
-- Netlify, Cloudflare Pages, or GitHub Pages: build command `npm run build`, output directory `dist`.
-- Any web server: serve `dist/` as the site root.
+The site is an Azure Static Web App. The page is the Astro build in `dist/`. The brief API is the Node function in `api/`. Production deploy uploads both. The function reads `BRIEFS_STORAGE_CONNECTION_STRING` from the Static Web App application settings. Do not commit that value.
 
 The contact address is general@westerlyai.com.au. When you want social previews to use an absolute image URL, point the Open Graph and Twitter image tags in `src/layouts/Base.astro` at `https://westerlyai.com.au/og.png`.

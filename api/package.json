@@ -1,0 +1,17 @@
+{
+  "name": "westerly-brief-api",
+  "private": true,
+  "version": "1.0.0",
+  "main": "src/functions/*.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "func start",
+    "test": "node --test tests/**/*.js"
+  },
+  "dependencies": {
+    "@azure/data-tables": "^13.3.2",
+    "@azure/functions": "^4.11.2"
+  }
+}
