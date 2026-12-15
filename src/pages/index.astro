@@ -1,4 +1,5 @@
 ---
+import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 import hero from "../assets/hero.jpg";
@@ -207,11 +208,14 @@ const principles = [
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="wrap">
         <div class="hero-frame">
-          <img
-            src={hero.src}
-            width={hero.width}
-            height={hero.height}
-            alt="Charcoal field with a dense orange network of nodes, brighter on the left and fading to the right."
+          <Picture
+            src={hero}
+            formats={["avif", "webp"]}
+            widths={[640, 1280, 1920, 2560]}
+            sizes="100vw"
+            alt="Fine orange and white data threads flowing west into a grid of glowing binary digits on black."
+            loading="eager"
+            fetchpriority="high"
             decoding="async"
           />
           <div class="hero-copy">
