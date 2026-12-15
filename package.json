@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run brand:check",
+    "brand:check": "node scripts/brand-check.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
