@@ -1,7 +1,7 @@
 const ENGAGEMENTS = new Set([
-  "6-Week Production Build",
-  "Second-Opinion Review",
-  "Small-team Assistant",
+  "Build",
+  "Review",
+  "Assistant",
   "2-Week Readiness Audit",
   "Other / Not sure yet",
 ]);
