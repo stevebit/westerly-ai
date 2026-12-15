@@ -107,11 +107,16 @@ Any illustrative UI must be labelled "Illustrative".
 
 ## Offers
 
-Use these names exactly:
+The three products use these names. The line under each name stays with it. A new brief stores the short name.
 
-- 6-Week Production Build
-- Second-Opinion Review
-- Small-team Assistant
+- Build — 6-week production build
+- Review — Second opinion before you commit budget
+- Assistant — For teams under 100
+
+Use these names exactly.
+
+The shorter engagement under the three products is not a fourth product:
+
 - 2-Week Readiness Audit
 
 ## Contact
