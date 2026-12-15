@@ -1,8 +1,16 @@
 ---
+import "../styles/tokens.css";
 import "../styles/global.css";
+import tokensCss from "../styles/tokens.css?raw";
 import outfitUrl from "../../node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2";
 import outfitMediumUrl from "../../node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2";
 import outfitSemiboldUrl from "../../node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2";
+
+const themeLine = tokensCss.split("\n").find((line) => line.trimStart().startsWith("--bg:"));
+const themeColor = themeLine?.slice(themeLine.indexOf(":") + 1).trim().replace(/;$/, "");
+if (!themeColor) {
+  throw new Error("tokens.css must define --bg");
+}
 
 const title = "Westerly AI | Production AI and ML engineering in Perth";
 const description =
@@ -22,7 +30,7 @@ const imageAlt = "Westerly AI logo: a westward arrow joined to an orange network
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content={themeColor} />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content="index, follow" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
