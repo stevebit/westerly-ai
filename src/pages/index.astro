@@ -19,13 +19,11 @@ const flagships = [
     kicker: "Flagship · 6 weeks",
     title: "6-Week Production Build",
     summary:
-      "We take one AI or ML workflow from a prototype or specification into production, inside your environment.",
+      "One workflow, from a prototype or a specification, into production in your environment.",
     includes: [
-      "An evaluation harness built from your own cases",
-      "Guardrails on inputs, outputs, and actions",
-      "Observability for quality, cost, and latency",
-      "Deployment into your cloud and your stack",
-      "A handover your team can run without us",
+      "Evaluation on your cases",
+      "Guardrails, observability, and deployment",
+      "A handover your team can run",
     ],
     outcome: "A workflow in daily use, and a team that owns it.",
     engagement: "6-Week Production Build",
@@ -37,17 +35,31 @@ const flagships = [
     kicker: "Flagship · Before you commit budget",
     title: "Second-Opinion Review",
     summary:
-      "An independent senior technical review of an AI architecture, a vendor proposal, or a stalled initiative.",
+      "An independent review of an architecture, a vendor proposal, or a stalled initiative.",
     includes: [
-      "Architecture and data-flow review",
-      "A check of vendor claims against your use case",
-      "Diagnosis of why an initiative has stalled",
-      "Risks ranked by the cost of being wrong",
+      "Architecture, data flow, and vendor claims",
+      "Where it has stalled, and which risks cost most",
       "A written recommendation: proceed, change, or stop",
     ],
     outcome: "A clear view of the risk before you spend more.",
     engagement: "Second-Opinion Review",
     cta: "Request a review",
+    dark: false,
+  },
+  {
+    id: "assistant",
+    kicker: "Flagship · Teams under 100",
+    title: "Small-team Assistant",
+    summary:
+      "A Grok assistant, or a similar assistant, for one workflow your team already runs.",
+    includes: [
+      "Questions, drafting, or retrieval over your material",
+      "Evaluation on your cases, with guardrails",
+      "A handover your team can run",
+    ],
+    outcome: "The assistant is in daily use, and your team owns it.",
+    engagement: "Small-team Assistant",
+    cta: "Scope an assistant",
     dark: false,
   },
 ];
@@ -270,7 +282,7 @@ const principles = [
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Services</p>
-          <h2 id="services-heading">Two flagship engagements. And a short audit.</h2>
+          <h2 id="services-heading">Three flagship engagements. And a short audit.</h2>
           <p class="section-lede">
             Fixed scope, clear deliverables. You know what you are buying before we start.
           </p>
@@ -465,6 +477,7 @@ const principles = [
                 <option value="">Select an engagement</option>
                 <option>6-Week Production Build</option>
                 <option>Second-Opinion Review</option>
+                <option>Small-team Assistant</option>
                 <option>2-Week Readiness Audit</option>
                 <option>Other / Not sure yet</option>
               </select>

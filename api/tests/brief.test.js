@@ -17,6 +17,12 @@ test("accepts a complete brief", () => {
   assert.deepEqual(result.value, valid);
 });
 
+test("accepts the small-team assistant engagement", () => {
+  const result = validateBrief({ ...valid, engagement: "Small-team Assistant" });
+  assert.equal(result.ok, true);
+  assert.equal(result.value.engagement, "Small-team Assistant");
+});
+
 test("rejects an empty name, an invalid email, and an empty summary", () => {
   assert.equal(validateBrief({ ...valid, name: "  " }).ok, false);
   assert.equal(validateBrief({ ...valid, email: "not-an-email" }).ok, false);

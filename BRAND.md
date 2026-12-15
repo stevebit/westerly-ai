@@ -111,6 +111,7 @@ Use these names exactly:
 
 - 6-Week Production Build
 - Second-Opinion Review
+- Small-team Assistant
 - 2-Week Readiness Audit
 
 ## Contact
