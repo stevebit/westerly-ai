@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
 import hero from "../assets/hero.jpg";
-import heroVideo from "../assets/hero.mp4";
 
 const email = "general@westerlyai.com.au";
 
@@ -208,18 +207,6 @@ const principles = [
     <section class="hero" id="top" aria-labelledby="hero-heading">
       <div class="wrap">
         <div class="hero-frame">
-          <video
-            class="hero-video"
-            muted
-            autoplay
-            loop
-            playsinline
-            poster={hero.src}
-            width={hero.width}
-            height={hero.height}
-            data-src={heroVideo}
-            aria-hidden="true"
-          ></video>
           <img
             src={hero.src}
             width={hero.width}
@@ -243,29 +230,6 @@ const principles = [
             </div>
           </div>
         </div>
-        <script is:inline>
-          {
-            const video = document.querySelector(".hero-video");
-            if (
-              video instanceof HTMLVideoElement &&
-              document.documentElement.classList.contains("motion")
-            ) {
-              const src = video.dataset.src;
-              if (src) {
-                const drop = () => video.remove();
-                video.addEventListener("error", drop);
-                video.addEventListener(
-                  "loadeddata",
-                  () => {
-                    video.play().then(() => video.classList.add("is-ready")).catch(drop);
-                  },
-                  { once: true }
-                );
-                video.src = src;
-              }
-            }
-          }
-        </script>
 
         <dl class="pillars" aria-label="Included in every production build">
           {pillars.map((pillar) => (
