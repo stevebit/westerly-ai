@@ -7,7 +7,7 @@ const valid = {
   name: "Ada Lovelace",
   email: "ada@example.com",
   organisation: "Analytical Engines",
-  engagement: "Build",
+  engagement: "One workflow in production",
   summary: "We need a production workflow.",
 };
 
@@ -17,11 +17,22 @@ test("accepts a complete brief", () => {
   assert.deepEqual(result.value, valid);
 });
 
-test("accepts the three product names", () => {
-  for (const engagement of ["Build", "Review", "Assistant"]) {
+test("accepts the three offer names", () => {
+  for (const engagement of [
+    "Independent technical opinion",
+    "One workflow in production",
+    "One workflow assistant",
+    "Other / Not sure yet",
+  ]) {
     const result = validateBrief({ ...valid, engagement });
     assert.equal(result.ok, true, engagement);
     assert.equal(result.value.engagement, engagement);
+  }
+});
+
+test("rejects retired engagement names", () => {
+  for (const engagement of ["Build", "Review", "Assistant", "2-Week Readiness Audit"]) {
+    assert.equal(validateBrief({ ...valid, engagement }).ok, false, engagement);
   }
 });
 

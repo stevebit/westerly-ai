@@ -107,17 +107,15 @@ Any illustrative UI must be labelled "Illustrative".
 
 ## Offers
 
-The three products use these names. The line under each name stays with it. A new brief stores the short name.
+The three offers use these names. A new brief stores the name.
 
-- Build — 6-week production build
-- Review — Second opinion before you commit budget
-- Assistant — For teams under 100
+- Independent technical opinion — for a team with a system, a vendor proposal, or a stalled build. Two depths in one product: about two weeks on a system they already have, or the same opinion before a larger budget. They leave with a written recommendation: proceed, change, or stop. Risks ranked by the cost of being wrong.
+- One workflow in production — about six weeks. One AI or ML workflow running in their environment and handed to their team. Evaluation, guardrails, and observability are the method, not the headline. They leave with a workflow in daily use and a team that owns it.
+- One workflow assistant — for teams under 100. One assistant inside one job the team already does. The model is a choice: ChatGPT, Copilot, Claude, Gemini, or Grok. A person still checks the output. They leave with limits, evaluation, and a handover.
 
 Use these names exactly.
 
-The shorter engagement under the three products is not a fourth product:
-
-- 2-Week Readiness Audit
+The form also stores Other / Not sure yet.
 
 ## Contact
 

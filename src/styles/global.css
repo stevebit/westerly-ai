@@ -496,8 +496,7 @@ a:hover {
 
 /* Services tiles */
 
-.offers,
-.product-family {
+.offers {
   display: grid;
   gap: 1.25rem;
 }
@@ -538,35 +537,38 @@ a:hover {
 }
 
 .product-index {
-  margin-bottom: 0.85rem;
-  color: var(--accent-text);
+  margin-bottom: 1.15rem;
+  color: var(--ink-secondary);
   font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
+}
+
+.tile-dark .product-index {
+  color: var(--ink-dark-secondary);
 }
 
 .product h3 {
-  font-size: clamp(2.35rem, 1.9rem + 1.5vw, 3.15rem);
-  line-height: 0.96;
-  letter-spacing: -0.038em;
+  font-size: clamp(1.75rem, 1.45rem + 0.8vw, 2.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .product-line {
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
   color: var(--ink-secondary);
   font-size: 1.0625rem;
   line-height: 1.35;
   letter-spacing: -0.016em;
 }
 
-.product .tile-summary {
-  margin-top: 1rem;
+.tile-dark .product-line {
+  color: var(--ink-dark-secondary);
 }
 
-#offer-audit .tile-kicker {
-  color: var(--ink-secondary);
-  font-weight: 500;
+.product .tile-summary {
+  margin-top: 1.15rem;
 }
 
 .tile-summary {
@@ -578,28 +580,6 @@ a:hover {
 
 .tile-dark .tile-summary {
   color: var(--ink-dark-secondary);
-}
-
-.spec-list {
-  margin-top: 1.75rem;
-  border-top: 1px solid var(--line);
-}
-
-.tile-dark .spec-list {
-  border-top-color: var(--line-dark);
-}
-
-.spec-list li {
-  padding-block: 0.8rem;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--ink);
-}
-
-.tile-dark .spec-list li {
-  border-bottom-color: var(--line-dark);
-  color: var(--ink-dark);
 }
 
 .tile-foot {
@@ -618,28 +598,6 @@ a:hover {
 
 .tile-dark .text-link {
   color: var(--accent);
-}
-
-.audit-label {
-  margin-top: 1.75rem;
-  margin-bottom: 0.85rem;
-  color: var(--ink-secondary);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.tag-list li {
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background: var(--bg-alt);
-  color: var(--ink);
-  font-size: 0.875rem;
 }
 
 /* Process steps (dark Pro section) */
@@ -979,17 +937,12 @@ a:hover {
     padding-block: 7rem;
   }
 
-  .offers,
-  .product-family {
-    gap: 1.5rem;
+  .offers {
+    gap: 1.25rem;
   }
 
   .tile {
     padding: 2.75rem 2.5rem;
-  }
-
-  .tile-wide {
-    grid-column: 1 / -1;
   }
 
   .capabilities {
@@ -999,6 +952,10 @@ a:hover {
   .fit,
   .brief-row {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .brief-engagement {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   }
 
   .fit-card {
@@ -1028,16 +985,6 @@ a:hover {
     padding: 4.25rem 4rem;
   }
 
-  .tile-wide {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 3rem;
-  }
-
-  .audit-label {
-    margin-top: 0;
-  }
-
   .steps {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.75rem;
@@ -1065,27 +1012,19 @@ a:hover {
 }
 
 @media (min-width: 1100px) {
-  .product-family {
+  .offers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    padding-block: 2.75rem;
-    border-radius: var(--radius-tile);
-    background: var(--bg);
+    gap: 1rem;
+    align-items: stretch;
   }
 
-  .product-family .product {
-    padding: 0 2rem;
-    border-radius: 0;
-    background: transparent;
-    border-left: 1px solid var(--line);
-  }
-
-  .product-family .product:first-child {
-    border-left: 0;
+  .offers .product {
+    padding: 2.25rem 1.65rem 1.85rem;
   }
 
   .product h3 {
-    font-size: 2.5rem;
+    min-height: 2.16em;
+    font-size: 1.85rem;
   }
 }
 
@@ -1101,7 +1040,6 @@ a:hover {
     .section-head,
     .approach-head,
     .contact-copy,
-    .product-family,
     .tile,
     .step,
     .capability,
@@ -1117,7 +1055,6 @@ a:hover {
     .section-head,
     .approach-head,
     .contact-copy,
-    .product-family,
     .tile,
     .step,
     .capability,
@@ -1164,7 +1101,6 @@ a:hover {
     .section-head,
     .approach-head,
     .contact-copy,
-    .product-family,
     .tile,
     .step,
     .capability,
@@ -1177,11 +1113,6 @@ a:hover {
     transition-delay: 0s;
   }
 
-  .motion .reveal .product-family .product {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 @keyframes hero-drift {

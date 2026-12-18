@@ -13,73 +13,45 @@ const pillars = [
   { name: "Handover", note: "Owned and run by your team" },
 ];
 
-const products = [
+const offers = [
   {
     index: "01",
-    id: "build",
-    name: "Build",
-    line: "6-week production build",
+    id: "opinion",
+    name: "Independent technical opinion",
+    line: "for a team with a system, a vendor proposal, or a stalled build.",
     summary:
-      "One workflow, from a prototype or a specification, into production in your environment.",
-    includes: [
-      "Evaluation on your cases",
-      "Guardrails, observability, and deployment",
-      "A handover your team can run",
-    ],
-    outcome: "A workflow in daily use, and a team that owns it.",
-    engagement: "Build",
-    cta: "Scope a build",
+      "Two depths in one product: about two weeks on a system they already have, or the same opinion before a larger budget.",
+    outcome:
+      "They leave with a written recommendation: proceed, change, or stop. Risks ranked by the cost of being wrong.",
+    engagement: "Independent technical opinion",
+    cta: "Request an opinion",
+    dark: false,
   },
   {
     index: "02",
-    id: "review",
-    name: "Review",
-    line: "Second opinion before you commit budget",
+    id: "production",
+    name: "One workflow in production",
+    line: "about six weeks.",
     summary:
-      "An independent review of an architecture, a vendor proposal, or a stalled initiative.",
-    includes: [
-      "Architecture, data flow, and vendor claims",
-      "Where it has stalled, and which risks cost most",
-      "A written recommendation: proceed, change, or stop",
-    ],
-    outcome: "A clear view of the risk before you spend more.",
-    engagement: "Review",
-    cta: "Request a review",
+      "One AI or ML workflow running in their environment and handed to their team. Evaluation, guardrails, and observability are the method, not the headline.",
+    outcome: "They leave with a workflow in daily use and a team that owns it.",
+    engagement: "One workflow in production",
+    cta: "Scope a workflow",
+    dark: true,
   },
   {
     index: "03",
     id: "assistant",
-    name: "Assistant",
-    line: "For teams under 100",
+    name: "One workflow assistant",
+    line: "for teams under 100.",
     summary:
-      "A Grok assistant, or a similar assistant, for one workflow your team already runs.",
-    includes: [
-      "Questions, drafting, or retrieval over your material",
-      "Evaluation on your cases, with guardrails",
-      "A handover your team can run",
-    ],
-    outcome: "The assistant is in daily use, and your team owns it.",
-    engagement: "Assistant",
+      "One assistant inside one job the team already does. The model is a choice: ChatGPT, Copilot, Claude, Gemini, or Grok. A person still checks the output.",
+    outcome: "They leave with limits, evaluation, and a handover.",
+    engagement: "One workflow assistant",
     cta: "Scope an assistant",
+    dark: false,
   },
 ];
-
-const audit = {
-  kicker: "Shorter engagement · 2 weeks",
-  title: "2-Week Readiness Audit",
-  summary:
-    "A production-readiness and evaluation review of a system you already have.",
-  checks: [
-    "Reliability",
-    "Evaluation coverage",
-    "Guardrails",
-    "Cost and latency",
-    "Deployment readiness",
-  ],
-  outcome:
-    "A written finding on what holds, what does not, and what to fix first.",
-  engagement: "2-Week Readiness Audit",
-};
 
 const weeks = [
   {
@@ -250,60 +222,34 @@ const principles = [
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">Services</p>
-          <h2 id="services-heading">Build, Review, and Assistant.</h2>
+          <h2 id="services-heading">An opinion, a workflow, or an assistant.</h2>
           <p class="section-lede">
-            Three products. Each has a fixed scope. The two-week audit is the shorter engagement under them.
+            Three offers. Each one has a fixed scope.
           </p>
         </div>
 
         <div class="offers">
-          <div class="product-family">
-            {products.map((offer) => (
-              <article class="tile tile-light product" id={`offer-${offer.id}`}>
-                <p class="product-index">{offer.index}</p>
-                <h3>{offer.name}</h3>
-                <p class="product-line">{offer.line}</p>
-                <p class="tile-summary">{offer.summary}</p>
-                <ul class="spec-list">
-                  {offer.includes.map((item) => <li>{item}</li>)}
-                </ul>
-                <div class="tile-foot">
-                  <p class="tile-outcome">{offer.outcome}</p>
-                  <a
-                    class="text-link"
-                    href="#contact"
-                    data-engagement={offer.engagement}
-                  >
-                    {offer.cta} <span class="chev" aria-hidden="true">›</span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <article class="tile tile-light tile-wide" id="offer-audit">
-            <div class="audit-intro">
-              <p class="tile-kicker">{audit.kicker}</p>
-              <h3>{audit.title}</h3>
-              <p class="tile-summary">{audit.summary}</p>
-            </div>
-            <div class="audit-body">
-              <p class="audit-label">What we assess</p>
-              <ul class="tag-list">
-                {audit.checks.map((item) => <li>{item}</li>)}
-              </ul>
+          {offers.map((offer) => (
+            <article
+              class:list={["tile", "product", offer.dark ? "tile-dark" : "tile-light"]}
+              id={`offer-${offer.id}`}
+            >
+              <p class="product-index">{offer.index}</p>
+              <h3>{offer.name}</h3>
+              <p class="product-line">{offer.line}</p>
+              <p class="tile-summary">{offer.summary}</p>
               <div class="tile-foot">
-                <p class="tile-outcome">{audit.outcome}</p>
+                <p class="tile-outcome">{offer.outcome}</p>
                 <a
                   class="text-link"
                   href="#contact"
-                  data-engagement={audit.engagement}
+                  data-engagement={offer.engagement}
                 >
-                  Book an audit <span class="chev" aria-hidden="true">›</span>
+                  {offer.cta} <span class="chev" aria-hidden="true">›</span>
                 </a>
               </div>
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -311,7 +257,7 @@ const principles = [
     <section class="section section-dark reveal" id="build" aria-labelledby="build-heading">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">How a build runs</p>
+          <p class="eyebrow">The six-week path</p>
           <h2 id="build-heading">Six weeks. First case to handover.</h2>
           <p class="section-lede">
             The evaluation comes first. Everything after it is measured against your own cases.
@@ -434,7 +380,7 @@ const principles = [
               <input type="email" name="email" autocomplete="email" required />
             </label>
           </div>
-          <div class="brief-row">
+          <div class="brief-row brief-engagement">
             <label>
               Organisation
               <input type="text" name="organisation" autocomplete="organization" />
@@ -443,10 +389,9 @@ const principles = [
               Engagement type
               <select name="engagement">
                 <option value="">Select an engagement</option>
-                <option value="Build">Build — 6-week production build</option>
-                <option value="Review">Review — Second opinion before you commit budget</option>
-                <option value="Assistant">Assistant — For teams under 100</option>
-                <option>2-Week Readiness Audit</option>
+                <option>Independent technical opinion</option>
+                <option>One workflow in production</option>
+                <option>One workflow assistant</option>
                 <option>Other / Not sure yet</option>
               </select>
             </label>
