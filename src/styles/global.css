@@ -559,6 +559,55 @@ a:hover {
   overflow-wrap: break-word;
 }
 
+.service-figure {
+  margin: 0 0 1.35rem;
+  min-width: 0;
+}
+
+.service-figure svg {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  color: var(--ink);
+}
+
+.service-figure :is(.ink, .guide, .quiet) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.service-figure .ink {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.service-figure .guide {
+  stroke: var(--line-strong);
+  stroke-width: 1.05;
+}
+
+.service-figure .quiet {
+  stroke: var(--ink-secondary);
+  stroke-width: 1.35;
+}
+
+.service-figure .dashed,
+.service-figure .forecast {
+  stroke-dasharray: 2.2 3.2;
+}
+
+.service-figure .live {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.service-figure .note {
+  fill: var(--ink-secondary);
+  font-family: var(--font-text);
+  letter-spacing: 0.04em;
+}
+
 .work-ways {
   margin-top: 1.25rem;
   padding: 1.75rem 1.75rem 1.5rem;
@@ -1280,6 +1329,51 @@ a:hover {
     transform: none;
     transition: none;
   }
+
+  .motion .service-figure .draw {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .motion .reveal.is-in .service-figure .draw,
+  .motion .reveal:focus-within .service-figure .draw {
+    animation: diagram-draw 2.6s cubic-bezier(0.42, 0, 0.2, 1) forwards;
+  }
+
+  .motion .reveal.is-in .service-figure .draw-late,
+  .motion .reveal:focus-within .service-figure .draw-late {
+    animation-delay: 0.55s;
+    animation-duration: 2.3s;
+  }
+
+  .motion .service-figure .live {
+    opacity: 0;
+  }
+
+  .motion .reveal.is-in .service-figure .live,
+  .motion .reveal:focus-within .service-figure .live {
+    animation: diagram-live 0.9s ease 1.9s forwards;
+  }
+}
+
+@keyframes diagram-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes diagram-live {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes hero-drift {
@@ -1304,5 +1398,19 @@ a:hover {
     background: Canvas;
     color: CanvasText;
     border: 1px solid CanvasText;
+  }
+
+  .service-figure .ink,
+  .service-figure .guide,
+  .service-figure .quiet {
+    stroke: CanvasText;
+  }
+
+  .service-figure .note {
+    fill: CanvasText;
+  }
+
+  .service-figure .live {
+    fill: Highlight;
   }
 }

@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Logo from "../components/Logo.astro";
+import ServiceDiagram from "../components/ServiceDiagram.astro";
 import hero from "../assets/hero.jpg";
 
 const email = "general@westerlyai.com.au";
@@ -224,6 +225,9 @@ const principles = [
         <div class="service-grid">
           {services.map((service) => (
             <article class="tile tile-light service-card" id={`offer-${service.id}`}>
+              <div class="service-figure">
+                <ServiceDiagram id={service.id} />
+              </div>
               <p class="service-index">{service.index}</p>
               <h3>{service.name}</h3>
               {service.summary && <p class="tile-summary">{service.summary}</p>}
