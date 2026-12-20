@@ -12,9 +12,9 @@ if (!themeColor) {
   throw new Error("tokens.css must define --bg");
 }
 
-const title = "Westerly AI | Production AI and ML engineering in Perth";
+const title = "Westerly AI | Production AI engineering and governance in Perth";
 const description =
-  "Westerly AI takes AI and ML workflows into production with evaluation, guardrails, and observability, and gives independent senior reviews before you commit more budget.";
+  "Senior AI engineering practice in Perth. Production workflows, agent governance, fixed-price sprints, and fractional AI leadership for enterprises.";
 const imageAlt = "Westerly AI logo: a westward arrow joined to an orange network of nodes.";
 ---
 
@@ -56,23 +56,76 @@ const imageAlt = "Westerly AI logo: a westward arrow joined to an orange network
     <slot />
     <script is:inline>
       if (document.documentElement.classList.contains("motion")) {
-        const nodes = document.querySelectorAll(".reveal");
+        const selector = [
+          ".reveal .section-head",
+          ".reveal .approach-head",
+          ".reveal .contact-copy",
+          ".reveal .service-card",
+          ".reveal .work-ways",
+          ".reveal .build-visual",
+          ".reveal .capability",
+          ".reveal .fit-card",
+          ".reveal .principles > li",
+          ".reveal .brief",
+        ].join(", ");
+        const items = Array.from(document.querySelectorAll(selector));
         const show = (node) => node.classList.add("is-in");
+
+        const revealInView = () => {
+          const vh = window.innerHeight || document.documentElement.clientHeight;
+          for (const node of items) {
+            if (node.classList.contains("is-in")) continue;
+            const rect = node.getBoundingClientRect();
+            if (rect.top < vh * 0.96) {
+              show(node);
+            }
+          }
+        };
+
         if (!("IntersectionObserver" in window)) {
-          nodes.forEach(show);
+          items.forEach(show);
         } else {
           const observer = new IntersectionObserver(
             (entries) => {
               for (const entry of entries) {
-                if (entry.isIntersecting) {
+                if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
                   show(entry.target);
                   observer.unobserve(entry.target);
                 }
               }
             },
-            { threshold: 0.16 }
+            { threshold: 0.01, rootMargin: "0px 0px -4% 0px" }
           );
-          nodes.forEach((node) => observer.observe(node));
+          items.forEach((node) => observer.observe(node));
+
+          // Ensure elements above or inside the viewport on load, hash jumps, resize, or fast scrolls never stay hidden.
+          let ticking = false;
+          const scheduleReveal = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              revealInView();
+              ticking = false;
+            });
+          };
+          revealInView();
+          window.addEventListener("scroll", scheduleReveal, { passive: true });
+          window.addEventListener("hashchange", scheduleReveal, { passive: true });
+          window.addEventListener("load", scheduleReveal, { once: true });
+          window.addEventListener("resize", scheduleReveal, { passive: true });
+          // Reveal target section items immediately when clicking an in-page anchor.
+          document.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener("click", () => {
+              const id = link.getAttribute("href")?.slice(1);
+              const target = id ? document.getElementById(id) : null;
+              if (target) {
+                target.querySelectorAll(selector).forEach((el) => {
+                  show(el);
+                  observer.unobserve(el);
+                });
+              }
+            });
+          });
         }
       }
     </script>

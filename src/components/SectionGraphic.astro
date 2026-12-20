@@ -1,0 +1,111 @@
+---
+interface Props {
+  variant: "sprint-architecture" | "coastal-contours";
+}
+
+const { variant } = Astro.props;
+---
+
+{
+  variant === "sprint-architecture" && (
+    <figure class="schematic-panel" aria-hidden="true">
+      <svg
+        class="schematic-svg"
+        viewBox="0 0 460 270"
+        preserveAspectRatio="xMidYMid meet"
+        focusable="false"
+      >
+        {/* Subtle structural grid lines */}
+        <g class="s-grid">
+          <line x1="24" y1="48" x2="436" y2="48" />
+          <line x1="24" y1="136" x2="436" y2="136" />
+          <line x1="24" y1="224" x2="436" y2="224" />
+          <line x1="118" y1="28" x2="118" y2="242" />
+          <line x1="230" y1="28" x2="230" y2="242" />
+          <line x1="342" y1="28" x2="342" y2="242" />
+        </g>
+
+        {/* Pipeline stages */}
+        <g class="s-ink">
+          {/* Stage 01: Scope & Data */}
+          <rect x="30" y="96" width="76" height="80" rx="8" />
+          <line x1="44" y1="118" x2="92" y2="118" />
+          <line x1="44" y1="134" x2="84" y2="134" />
+          <line x1="44" y1="150" x2="76" y2="150" />
+
+          {/* Stage 02: Workflow / Agent Core */}
+          <rect x="138" y="88" width="84" height="96" rx="8" />
+          <circle cx="180" cy="126" r="14" />
+          <line x1="154" y1="158" x2="206" y2="158" />
+
+          {/* Stage 03: Eval & Guardrail Gate */}
+          <rect x="250" y="96" width="80" height="80" rx="8" />
+          <line x1="274" y1="96" x2="274" y2="176" />
+          <line x1="306" y1="96" x2="306" y2="176" />
+
+          {/* Stage 04: Production Handover */}
+          <rect x="358" y="96" width="74" height="80" rx="8" />
+          <path d="M376 136l12 12 24-24" />
+        </g>
+
+        {/* Guardrail hatching */}
+        <g class="s-muted">
+          <line x1="274" y1="114" x2="306" y2="104" />
+          <line x1="274" y1="134" x2="306" y2="124" />
+          <line x1="274" y1="154" x2="306" y2="144" />
+          <line x1="274" y1="172" x2="306" y2="162" />
+        </g>
+
+        {/* Primary connecting pipeline */}
+        <g class="s-ink">
+          <line x1="106" y1="136" x2="138" y2="136" />
+          <line x1="222" y1="136" x2="250" y2="136" />
+          <line x1="330" y1="136" x2="358" y2="136" />
+        </g>
+
+        {/* Telemetry & feedback loop */}
+        <path
+          class="s-muted s-dashed"
+          d="M395 176v32c0 8-6 14-14 14H194c-8 0-14-6-14-14v-24"
+        />
+
+        {/* Stage labels */}
+        <g class="s-label">
+          <text x="68" y="72" text-anchor="middle">01 Scope</text>
+          <text x="180" y="72" text-anchor="middle">02 Pipeline</text>
+          <text x="290" y="72" text-anchor="middle">03 Evals</text>
+          <text x="395" y="72" text-anchor="middle">04 Handover</text>
+          <text x="290" y="244" text-anchor="middle">Observability &amp; continuous checks</text>
+        </g>
+
+        {/* Accent live signal node */}
+        <circle class="s-accent" cx="290" cy="136" r="5.5" />
+      </svg>
+    </figure>
+  )
+}
+
+{
+  variant === "coastal-contours" && (
+    <figure class="contour-motif" aria-hidden="true">
+      <svg
+        viewBox="0 0 360 156"
+        preserveAspectRatio="xMidYMid meet"
+        focusable="false"
+      >
+        {/* Topographic / coastal elevation arcs evoking Western Australia */}
+        <g class="c-line">
+          <path d="M12 128C72 96 132 104 196 76S296 36 348 24" />
+          <path d="M12 142C78 112 142 118 206 90S302 54 348 44" />
+          <path d="M12 112C66 80 124 88 184 62S288 22 348 12" />
+        </g>
+        <g class="c-hairline">
+          <line x1="12" y1="76" x2="348" y2="76" />
+          <line x1="196" y1="12" x2="196" y2="144" />
+          <circle cx="196" cy="76" r="24" />
+        </g>
+        <circle class="c-accent" cx="196" cy="76" r="4.5" />
+      </svg>
+    </figure>
+  )
+}
