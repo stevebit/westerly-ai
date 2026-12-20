@@ -107,17 +107,19 @@ Any illustrative UI must be labelled "Illustrative".
 
 ## Offers
 
-The three products use these names. The line under each name stays with it. A new brief stores the short name.
+The five service lines use these names. A new brief stores the name.
 
-- Build — 6-week production build
-- Review — Second opinion before you commit budget
-- Assistant — For teams under 100
+- Enterprise Agent Governance & Guardrails — a fixed-scope audit, over two to three weeks, of agentic readiness, risk, and guardrails. For enterprises moving from chatbots to autonomous agents. Grounded in six or more years leading Responsible AI and AI governance across multi-market insurance operations.
+- Fractional Head of AI & Agentic Transformation — ongoing monthly advisory, or outcome-linked fractional leadership, to stand up AI units, rework workflows for agentic teams, and shift delivery from static roadmaps to evals.
+- Energy, Utility & Industrial AI Systems — fixed-scope diagnostics and deployment for asset-heavy sectors: network risk modelling, operational and spatial demand forecasting, sensor analytics, and plant engineering optimisation across WA, Australia, and Canada.
+- Fixed-Price Agentic Workflow Sprints — fixed-scope builds, over two to four weeks, that automate high-friction enterprise workflows: proposal scoping, ERP and SAP backend data-to-costing pipelines, and operational reporting. Priced on outcomes rather than day rates. From AUD 20,000.
+- Board & Executive AI Immersion Briefings — half-day sessions for executives and boards, in Perth or remote, that close the AI understanding gap with live agentic demonstrations and practical governance guidance.
 
 Use these names exactly.
 
-The shorter engagement under the three products is not a fourth product:
+Fractional retainers are monthly advisory. Do not state a retainer price.
 
-- 2-Week Readiness Audit
+The form also stores Other / Not sure yet.
 
 ## Contact
 

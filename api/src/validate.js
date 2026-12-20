@@ -1,8 +1,9 @@
 const ENGAGEMENTS = new Set([
-  "Build",
-  "Review",
-  "Assistant",
-  "2-Week Readiness Audit",
+  "Enterprise Agent Governance & Guardrails",
+  "Fractional Head of AI & Agentic Transformation",
+  "Energy, Utility & Industrial AI Systems",
+  "Fixed-Price Agentic Workflow Sprints",
+  "Board & Executive AI Immersion Briefings",
   "Other / Not sure yet",
 ]);
 

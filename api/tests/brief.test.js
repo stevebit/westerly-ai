@@ -5,9 +5,9 @@ const { handleBrief, SAVE_ERROR } = require("../src/handle");
 
 const valid = {
   name: "Ada Lovelace",
-  email: "ada@example.com",
+  email: "ada@analytical.test",
   organisation: "Analytical Engines",
-  engagement: "Build",
+  engagement: "Fixed-Price Agentic Workflow Sprints",
   summary: "We need a production workflow.",
 };
 
@@ -17,11 +17,33 @@ test("accepts a complete brief", () => {
   assert.deepEqual(result.value, valid);
 });
 
-test("accepts the three product names", () => {
-  for (const engagement of ["Build", "Review", "Assistant"]) {
+test("accepts the five service lines and other", () => {
+  for (const engagement of [
+    "Enterprise Agent Governance & Guardrails",
+    "Fractional Head of AI & Agentic Transformation",
+    "Energy, Utility & Industrial AI Systems",
+    "Fixed-Price Agentic Workflow Sprints",
+    "Board & Executive AI Immersion Briefings",
+    "Other / Not sure yet",
+  ]) {
     const result = validateBrief({ ...valid, engagement });
     assert.equal(result.ok, true, engagement);
     assert.equal(result.value.engagement, engagement);
+  }
+});
+
+test("rejects the previous offer names", () => {
+  for (const engagement of [
+    "Build",
+    "Review",
+    "Assistant",
+    "2-Week Readiness Audit",
+    "Independent technical opinion",
+    "One workflow in production",
+    "One workflow assistant",
+    "Small-team Assistant",
+  ]) {
+    assert.equal(validateBrief({ ...valid, engagement }).ok, false, engagement);
   }
 });
 
